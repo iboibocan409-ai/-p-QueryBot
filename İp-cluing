@@ -1,0 +1,48 @@
+import os
+
+# Gerekli kütüphane yoksa otomatik kurar
+try:
+    import requests
+except ImportErrors:
+    os.system("pip install requests")
+    import requests
+
+def banner():
+    os.system("clear")
+    print("""
+    ====================================
+    [+] CLUING IP TRACKER v1.0
+    [+] Coded by Cluing
+    ====================================
+    """)
+
+def bul():
+    banner()
+    hedef = input("[?] Sorgulanacak IP: ")
+    
+    if hedef == "":
+        print("[-] IP girmedin kanka!")
+        return
+
+    try:
+        # API'den veriyi çekiyoruz
+        r = requests.get(f"http://ip-api.com/json/{hedef}")
+        veri = r.json()
+        
+        if veri['status'] == 'success':
+            print(f"\n[+] SONUÇLAR:")
+            print(f"---------------------------------")
+            print(f"📍 Şehir:     {veri.get('city')}")
+            print(f"🌍 Ülke:      {veri.get('country')}")
+            print(f"🏢 ISS:       {veri.get('isp')}")
+            print(f"🕒 Saat:      {veri.get('timezone')}")
+            print(f"🗺️ Harita:    https://www.google.com/maps?q={veri.get('lat')},{veri.get('lon')}")
+            print(f"---------------------------------")
+        else:
+            print(f"[-] Hata: {veri.get('message')}")
+            
+    except Exception as e:
+        print(f"[-] Bir şeyler ters gitti: {e}")
+
+if __name__ == "__main__":
+    bul()
